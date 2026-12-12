@@ -16,7 +16,6 @@ import exception.MissingEquipmentException;
 import exception.MissingLocationException;
 import exception.RescueException;
 import exception.TeamUnavailableException;
-import model.Animal;
 import model.Equipment;
 import model.RescueIncident;
 import model.RescueTeam;
@@ -78,8 +77,8 @@ public class IncidentManager {
         }
 
         incident.setStatus("Pending");      // waiting for a team
-        incidents.add(incident);
         fileManager.saveIncident(incident);
+        incidents.add(incident);
         try {
             database.saveIncident(incident);
         } catch (SQLException e) {
@@ -154,12 +153,7 @@ public class IncidentManager {
                     throw new MissingEquipmentException(team.getTeamId(), item.getEquipmentName());
                 }
             }
-            for (Animal animal : incident.getAnimals()) {
-                if (!team.canHandle(animal.getAnimalType())) {
-                    throw new InvalidTeamException("team " + team.getTeamId() + " cannot handle a "
-                            + animal.getAnimalType());
-                }
-            }
+
             team.addIncident(incident);
             incident.setStatus("Assigned");
         }
