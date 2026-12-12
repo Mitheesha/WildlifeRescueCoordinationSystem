@@ -59,7 +59,7 @@ public class Main {
             FileHandler logFile = new FileHandler("logs/rescue.log", true);
             logFile.setFormatter(new SimpleFormatter());
 
-            Logger.getLogger("wildliferescue").addHandler(logFile);
+            Logger.getLogger("").addHandler(logFile);
 
         } catch (IOException e) {
             System.out.println("Log file could not be opened (" + e.getMessage()

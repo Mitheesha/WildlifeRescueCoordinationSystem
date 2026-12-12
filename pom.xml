@@ -32,6 +32,8 @@
         </dependency>
     </dependencies>
     <build>
+        <sourceDirectory>src</sourceDirectory>
+        <testSourceDirectory>test</testSourceDirectory>
         <plugins>
             <!-- Runs the JUnit 5 tests with "mvn test" -->
             <plugin>
