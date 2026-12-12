@@ -1,0 +1,8 @@
+incidentId,reporterName,reporterContact,condition,location,immediateDanger,priorityScore,priorityCategory,status,assignedTeamId,animals,requiredEquipment
+INC901,Sarah Fernando,0712223334,injured,Galle Road Colombo,true,78,Critical,Assigned,T01,Bird:false,Animal carrier
+INC902,Ravi Kumar,0755556667,displaced,Garden Negombo,false,12,Low,Pending,,Mammal:Small,
+INC903,Bad Line Only
+INC902,Copy Of Ravi,0755556667,displaced,Garden Negombo,false,12,Low,Pending,,Mammal:Small,
+INC904,Nuwan Silva,0769998887,trapped,Rooftop Kandy,false,39,Medium,Completed,T02,Reptile:true,Animal carrier;Snake hook
+INC905,Ama Perera,0701112223,injured,Canal Wellawatte,false,52,High,Pending,,Fish:true,
+INC906,Kamal Dias,0714445556,trapped,Tree Kurunegala,false,37,Medium,Pending,,Bird:true,Climbing equipment

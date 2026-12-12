@@ -1,0 +1,5 @@
+teamId,status,maxIncidents,members,animalCategories,rescueSkills,equipment
+T01,Available,2,Kasun;Dilini,Bird;Mammal,Bird handling;First aid,Animal carrier;Climbing equipment
+T02,Available,3,Ruwan;Sanduni;Tharindu,Reptile;Mammal,Snake handling;Capture,Animal carrier;Snake hook
+T03,Unavailable,2,Priya,Bird,Bird handling,Animal carrier
+T04,Available,xx,Amal,Bird,First aid,Net

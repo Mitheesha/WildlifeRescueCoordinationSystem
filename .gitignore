@@ -28,6 +28,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
-data/
+
 reports/
 logs/
+/target
