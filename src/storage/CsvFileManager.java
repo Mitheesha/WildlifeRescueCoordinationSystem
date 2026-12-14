@@ -25,7 +25,7 @@ import model.RescueTeam;
 import model.Reptile;
 import people.Reporter;
 
-public class CsvFileManager implements FileManager {
+public class CsvFileManager {
     private static final Logger LOG = Logger.getLogger(CsvFileManager.class.getName());
 
     private static final String INCIDENT_HEADER = "incidentId,reporterName,reporterContact,condition,location,"
@@ -45,7 +45,6 @@ public class CsvFileManager implements FileManager {
     }
 
     // Load Rescue Teams
-    @Override
     public List<RescueTeam> loadTeams() throws IOException {
         List<RescueTeam> teams = new ArrayList<>();
         loadedTeams.clear();
@@ -119,7 +118,6 @@ public class CsvFileManager implements FileManager {
     }
 
     // Load Rescue Incidents
-    @Override
     public List<RescueIncident> loadIncidents() throws IOException {
         List<RescueIncident> incidents = new ArrayList<>();
         Set<String> seen = new HashSet<>();
@@ -239,7 +237,6 @@ public class CsvFileManager implements FileManager {
     }
 
     // Save Rescue Incident
-    @Override
     public synchronized void saveIncident(RescueIncident incident) throws IOException {
         StringBuilder animals = new StringBuilder();
 
@@ -311,7 +308,6 @@ public class CsvFileManager implements FileManager {
     }
 
     // Save Rescue Teams
-    @Override
     public synchronized void saveTeams(List<RescueTeam> teams) throws IOException {
         List<String> lines = new ArrayList<>();
         lines.add(TEAM_HEADER);
@@ -355,7 +351,6 @@ public class CsvFileManager implements FileManager {
     }
 
     // Generate Rescue Report
-    @Override
     public synchronized void saveReport(List<RescueIncident> incidents) throws IOException {
         List<String> lines = new ArrayList<>();
 

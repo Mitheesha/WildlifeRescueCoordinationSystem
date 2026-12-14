@@ -22,9 +22,8 @@ import model.RescueIncident;
 import model.RescueTeam;
 
 import people.Reporter;
-
 import storage.CsvFileManager;
-import storage.FileManager;
+
 
 public class IncidentManager {
     private static final Logger LOG = Logger.getLogger(IncidentManager.class.getName());
@@ -35,7 +34,7 @@ public class IncidentManager {
     private final PriorityCalculator calculator;
     private final TeamMatcher matcher;
 
-    private final FileManager fileManager =
+    private final CsvFileManager fileManager =
             new CsvFileManager("data/incidents.csv", "data/teams.csv", "reports/rescue_report.txt");
 
     public IncidentManager(PriorityCalculator calculator, TeamMatcher matcher) {
@@ -53,13 +52,8 @@ public class IncidentManager {
         try {
             incidents.addAll(fileManager.loadIncidents());
         } catch (IOException e) {
-            LOG.warning("Incident file could not be read (" + e.getMessage() + "). Trying the database...");
+            LOG.warning("Incident file could not be read (" + e.getMessage() + ")");
 
-            try {
-                incidents.addAll(fileManager.loadIncidents());
-            } catch (IOException ioe) {
-                LOG.warning("Incident file could not be read (" + ioe.getMessage() + "). Starting with no incidents.");
-            }
         }
 
         LOG.info("Loaded " + teams.size() + " teams and " + incidents.size() + " incidents");
