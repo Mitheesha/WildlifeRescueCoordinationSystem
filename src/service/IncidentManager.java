@@ -1,7 +1,6 @@
 package service;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -25,7 +24,6 @@ import model.RescueTeam;
 import people.Reporter;
 
 import storage.CsvFileManager;
-import storage.DatabaseManager;
 import storage.FileManager;
 
 public class IncidentManager {
@@ -39,8 +37,6 @@ public class IncidentManager {
 
     private final FileManager fileManager =
             new CsvFileManager("data/incidents.csv", "data/teams.csv", "reports/rescue_report.txt");
-    private final DatabaseManager database =
-            new DatabaseManager("jdbc:mysql://localhost:3306/wildlife_rescue", "root", "");
 
     public IncidentManager(PriorityCalculator calculator, TeamMatcher matcher) {
         this.calculator = calculator;
@@ -60,9 +56,9 @@ public class IncidentManager {
             LOG.warning("Incident file could not be read (" + e.getMessage() + "). Trying the database...");
 
             try {
-                incidents.addAll(database.loadIncidents());
-            } catch (SQLException ex) {
-                LOG.warning("[DB] incidents not loaded: " + ex.getMessage());
+                incidents.addAll(fileManager.loadIncidents());
+            } catch (IOException ioe) {
+                LOG.warning("Incident file could not be read (" + ioe.getMessage() + "). Starting with no incidents.");
             }
         }
 
@@ -95,9 +91,9 @@ public class IncidentManager {
                 + ", score " + incident.getPriorityScore() + ")");
 
         try {
-            database.saveIncident(incident);
-        } catch (SQLException e) {
-            LOG.warning("[DB] " + id + " not saved: " + e.getMessage());
+            incidents.addAll(fileManager.loadIncidents());
+        } catch (IOException e) {
+            LOG.warning("Incident file could not be read (" + e.getMessage() + "). Starting with no incidents.");
         }
 
         return id;
@@ -162,11 +158,7 @@ public class IncidentManager {
 
         LOG.info(incident.getIncidentId() + " held pending: no suitable team");
 
-        try {
-            database.updateIncident(incident);
-        } catch (SQLException e) {
-            LOG.warning("[DB] " + incident.getIncidentId() + " not updated: " + e.getMessage());
-        }
+
     }
 
     public void assign(RescueIncident incident, RescueTeam team) throws RescueException, IOException {
@@ -194,11 +186,7 @@ public class IncidentManager {
 
         LOG.info("Assigned " + incident.getIncidentId() + " to team " + team.getTeamId());
 
-        try {
-            database.updateIncident(incident);
-        } catch (SQLException e) {
-            LOG.warning("[DB] " + incident.getIncidentId() + " not updated: " + e.getMessage());
-        }
+
     }
 
     // Update Incident Status
@@ -227,11 +215,6 @@ public class IncidentManager {
         LOG.info(incident.getIncidentId() + " status changed: "
                 + current + " -> " + incident.getStatus());
 
-        try {
-            database.updateIncident(incident);
-        } catch (SQLException e) {
-            LOG.warning("[DB] " + incident.getIncidentId() + " not updated: " + e.getMessage());
-        }
     }
 
     // Register Rescue Team
